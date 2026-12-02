@@ -1,1 +1,196 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-paper: #f2eee7;
+  --color-sand: #e6dfd3;
+  --color-ink: #141210;
+  --color-muted: #6f685f;
+  --color-accent: #e8502a;
+
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    @apply bg-accent text-white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html.scroll-locked {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.28em];
+  }
+
+  /* Pill button with a fill that rises on hover */
+  .btn {
+    @apply relative isolate inline-flex items-center justify-center gap-3 overflow-hidden rounded-full px-7 py-4 text-sm font-bold transition-colors duration-500;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 50% 50% 0 0;
+    transform: translateY(102%);
+    transition:
+      transform 0.6s var(--ease-expo),
+      border-radius 0.6s var(--ease-expo);
+  }
+
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: translateY(0);
+    border-radius: 0;
+  }
+
+  .btn-dark {
+    @apply bg-ink text-paper;
+  }
+
+  .btn-dark::before {
+    @apply bg-accent;
+  }
+
+  .btn-light {
+    @apply bg-paper text-ink hover:text-white;
+  }
+
+  .btn-light::before {
+    @apply bg-accent;
+  }
+
+  .btn-outline {
+    @apply border border-current hover:text-paper;
+  }
+
+  .btn-outline::before {
+    @apply bg-ink;
+  }
+
+  .btn-glass {
+    @apply border border-white/50 text-white backdrop-blur-md hover:text-ink;
+  }
+
+  .btn-glass::before {
+    @apply bg-white;
+  }
+
+  /* Text that rolls over on hover */
+  .roll {
+    @apply relative inline-flex overflow-hidden;
+  }
+
+  .roll > span {
+    display: inline-block;
+    transition: transform 0.5s var(--ease-expo);
+  }
+
+  .roll > span + span {
+    position: absolute;
+    left: 0;
+    top: 100%;
+  }
+
+  :is(a, button):hover .roll > span,
+  :is(a, button):focus-visible .roll > span {
+    transform: translateY(-100%);
+  }
+
+  .link-line {
+    background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1px;
+    transition: background-size 0.5s var(--ease-expo);
+  }
+
+  .link-line:hover {
+    background-position: left bottom;
+    background-size: 100% 1px;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* SplitText line masks: leave room for italics and descenders */
+  .split-line-mask {
+    padding: 0 0.1em 0.14em;
+    margin: 0 -0.1em -0.14em;
+  }
+
+  /* Sticky toolbars slide up when the header hides */
+  .below-header {
+    top: 84px;
+    transition: top 0.45s var(--ease-expo);
+  }
+
+  html[data-header='hidden'] .below-header {
+    top: 12px;
+  }
+
+  .hotspot-ping {
+    animation: ping-ring 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .float {
+    animation: float 5s ease-in-out infinite;
+  }
+}
+
+@keyframes ping-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  80%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
