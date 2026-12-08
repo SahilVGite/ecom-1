@@ -194,3 +194,5 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+#nl-badge-frame{display: none;}
